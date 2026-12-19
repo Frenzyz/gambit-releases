@@ -6,23 +6,11 @@
     <description>Gambit Sparkle 2 appcast.</description>
     <language>en</language>
     <item>
-      <title>Gambit 1.4.2</title>
-      <pubDate>Sat, 19 Dec 2026 17:01:37 +0000</pubDate>
-      <sparkle:version>1.4.2.202612191154</sparkle:version>
-      <sparkle:shortVersionString>1.4.2</sparkle:shortVersionString>
-      <description><![CDATA[# Gambit 1.4.2
-
-Released December 19, 2026.
-
-## The Tailnet link stops trapping itself
-
-Gambit could crash while talking to its local Tailscale sidecar — even while idle,
-when the phone link was only polling. Two completion paths for the same Unix-socket
-exchange could both resume one Swift continuation, and the runtime traps that as
-`EXC_BREAKPOINT`. The exchange now finishes exactly once, and the connection runs
-on a private serial queue so the race cannot start.
-
-# Gambit 1.4.1
+      <title>Gambit 1.4.1</title>
+      <pubDate>Mon, 30 Nov 2026 20:02:46 +0000</pubDate>
+      <sparkle:version>1.4.1.202611301156</sparkle:version>
+      <sparkle:shortVersionString>1.4.1</sparkle:shortVersionString>
+      <description><![CDATA[# Gambit 1.4.1
 
 Released November 30, 2026.
 
@@ -192,7 +180,7 @@ iPhone.
 Your passkeys still do not work: this build's provisioning profile is missing
 the Web Browser entitlement, so WebAuthn is unavailable. It is unchanged from
 1.3.0 and is being fixed separately.]]></description>
-      <enclosure url="https://github.com/Frenzyz/gambit-releases/releases/download/v1.4.2/Gambit.dmg" length="21342622" type="application/octet-stream" sparkle:edSignature="otWdhLJcNz08j1sn7n21zRRkVkqsiHrrB8x4j63DZPJEYpNlaAFAp/p+JybBXWTL9sL4WJoyqhk8/YQYKqFSBA==" />
+      <enclosure url="https://github.com/Frenzyz/gambit-releases/releases/download/v1.4.1/Gambit.dmg" length="21347465" type="application/octet-stream" sparkle:edSignature="Pdr2T8F5It6OKsqBnQCfWRj9t5/2jqTEsjwGtN2WuSc84HgDcItHYt8cnJ0HuVbMauZxEsA6tJbOwzJLSGaUAQ==" />
     </item>
   </channel>
 </rss>
