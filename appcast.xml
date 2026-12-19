@@ -6,181 +6,23 @@
     <description>Gambit Sparkle 2 appcast.</description>
     <language>en</language>
     <item>
-      <title>Gambit 1.4.1</title>
-      <pubDate>Mon, 30 Nov 2026 20:02:46 +0000</pubDate>
-      <sparkle:version>1.4.1.202611301156</sparkle:version>
-      <sparkle:shortVersionString>1.4.1</sparkle:shortVersionString>
-      <description><![CDATA[# Gambit 1.4.1
+      <title>Gambit 1.4.3</title>
+      <pubDate>Sat, 19 Dec 2026 20:58:29 +0000</pubDate>
+      <sparkle:version>1.4.3.202612191547</sparkle:version>
+      <sparkle:shortVersionString>1.4.3</sparkle:shortVersionString>
+      <description><![CDATA[# Gambit 1.4.3
 
-Released November 30, 2026.
+Released December 19, 2026.
 
-## The paperclip works
+## The Mac app opens again
 
-Two separate faults made **Attach a file** do nothing, and both are fixed.
-
-**The file panel could open behind the page.** It was opened as a free-standing
-window, so over a browser window it sometimes appeared underneath — you tapped
-the paperclip and saw no dialog. It is now attached to the window you are
-working in, so it comes up as a sheet over the page every time.
-
-**The button was disabled until a model was connected.** Attaching a file only
-copies it into the chat and waits; it never asks a model anything. The paperclip
-is now usable straight away, and if you have not connected a model yet the files
-wait in the composer with the chips visible until you do.
-
-## The gambit opening plays once
-
-The opening animation belongs to first launch and to **Help › Welcome…**, not to
-every time the welcome card appears. Before this, finishing setup and then
-reopening the welcome from the menu replayed the whole gambit first.
-
-## A Dock icon to choose
-
-Gambit's Dock icon can now be dark, light, tinted, clear or shaded, set in
-Settings. The choice applies the next time the app launches.
-
-## Notes for anyone on an older build
-
-If you are on **1.2 or older**, read the
-[1.3.0 notes](https://github.com/Frenzyz/gambit-releases/releases/tag/v1.3.0)
-first: that release fixed About calling every build a development build, and an
-old updater that read "1.2" as zero. Updates install themselves from there on.
-
-# Gambit 1.4
-
-Released November 24, 2026.
-
-## First launch is a chess game now
-
-The first time you open Gambit, a board arrives and plays a Queen's Gambit: three
-moves, each landing where it lands, then the offered pawn becomes the app's icon.
-It is over in a few seconds and hands you straight to setup. There is a **Skip**
-button in the corner from the first frame, and a **speaker** beside it — the
-opening has sound, and the choice is remembered.
-
-If you have Reduce Motion turned on, you get the last frame of the game held
-briefly, with no pieces moving and no sound.
-
-## Setup, rewritten
-
-Setup is now one window with the choices on the left and a live preview of the
-result on the right, and the preview changes as you pick:
-
-- **Where you're coming from.** Chrome, Safari and Firefox are listed when they
-  are on the Mac, with more browsers under Others and "Starting fresh" if you
-  want nothing carried over.
-- **Crash reports.** Off unless you turn them on. Nothing is sent either way.
-- **Your pins**, drawn as the sidebar's own squares rather than a list.
-- **Where the pieces sit** — tabs down the side or across the top, and whether
-  tabs show the site's own icon or a letter. This writes the same settings as
-  Settings › Tabs, so the window behind the card follows the pick.
-- **Default browser**, with the seven-day trial explained rather than assumed.
-- **The command line shim**, offered and never required.
-
-The frame stays put while the steps push and fade. Colour, glass and frame are
-no longer steps: they are not questions Gambit can apply from here.
-
-## Firefox joins the move
-
-Firefox now sits beside Chrome and Safari when you bring your browsing over.
-Bookmarks and history come from its `places.sqlite`. Passwords stay in Firefox —
-they are sealed with a key only Firefox holds, so they are not something we
-should be copying out.
-
-## Carrying your browsing across
-
-The import shows you what it is about to do before it does it: which profile,
-which space, what kinds of data are in reach, and what it will refuse. Long
-imports report their progress instead of going quiet, and a refused permission
-says which one and why.
-
-## Tab titles read like titles
-
-Tabs now trim the trailing site name and the noise that search results bolt onto
-their titles (` … | Site`, `(3)`, unread counts), and a leading unread count or
-bullet becomes a badge rather than sitting in the words. It applies to the tab
-bar, the sidebar and the ⌘T card, so a title is the same wherever you read it.
-
-## Pairing, fixed
-
-Four fixes to the phone-to-Mac link, all of which needed a running app to show
-themselves:
-
-- **A pairing stored with a scheme is recognised again.** `https://name.ts.net`
-  was being compared against `.ts.net` and classified as a relay address, so the
-  phone was pointed at a host that does not exist and the link was never
-  resumed. The host is now read with `URL`, the same parser that decides what
-  gets dialled, so the two cannot disagree.
-- **A blob sealed under another key heals instead of repeating itself.** The
-  pairing card used to show `SyncBox.Failure error 1` forever while claiming to
-  be listening. A store that was hard-coded to one folder, and a push and pull
-  that both gave up rather than rotating, are all fixed.
-- **Every exit says what actually happened.** A dead server no longer reports
-  itself as "changed elsewhere first", and an exhausted retry no longer claims
-  both sides wrote.
-- **Healing never silently changes the road.** `https://127.0.0.1:8787` no
-  longer re-reads as `http://`.
-
-## Notes for anyone on an older build
-
-If you are on **1.2 or older**, read the
-[1.3.0 notes](https://github.com/Frenzyz/gambit-releases/releases/tag/v1.3.0)
-first: that release fixed About calling every build a development build, and an
-old updater that read "1.2" as zero. Updates install themselves from there on.
-
-
-## On 1.3.0 or 1.3.1? Download the DMG by hand, once
-
-**If you are running 1.3.0 or 1.3.1, this build will not arrive through the
-update button. Download it yourself, once:**
-
-**https://github.com/Frenzyz/gambit-releases/releases/latest/download/Gambit.dmg**
-
-Open the DMG and drag Gambit to Applications, replacing the copy you have. From
-1.3.2 onward, updates install themselves again — this is the only time you have
-to do it by hand.
-
-This is worth a paragraph of explanation, because the reason is the whole story
-of the release.
-
-Gambit's updater is a small helper app that lives inside Gambit, called
-`Autoupdate`. Its job is to quit Gambit, put the new copy in place, and open it
-again. Since 1.3.0, that helper has been built in a way macOS refuses to run.
-macOS looks at its signature, sees it claiming permissions that only Gambit
-itself is allowed to hold, and kills it the moment it starts — before it can do
-anything, and without saying why.
-
-So every time you pressed Update, the download arrived, the signature checked
-out, and then the thing that installs it was silently killed. Gambit showed you
-*"An error occurred while running the updater. Please try again later."*
-Pressed again, it failed again. There was nothing wrong with your network, your
-disk, or the build it was trying to fetch.
-
-**The trap is that an update cannot repair the updater that delivers it.** The
-only way to replace a helper that cannot run is to not use it — which means
-putting this one in place by hand, once. After that, `Autoupdate` works, and
-updates arrive normally again.
-
-The build is fixed on our side: the helper is now signed on its own, without the
-permissions that got it killed, and the build refuses to produce a release if a
-helper ever carries them again. That last part matters — this shipped twice, and
-both times it was invisible until someone tried to update.
-
-## Everything else in this release
-
-Nothing else changed for you. This is 1.3.1 with a working updater.
-
-If you are coming from 1.3.0, you also get 1.3.1's fixes — your Mac serves the
-remote screen again after a relaunch, a turn started from the phone can act
-without the Mac's Control chip, and a long address stays inside its pill on the
-iPhone.
-
----
-
-Your passkeys still do not work: this build's provisioning profile is missing
-the Web Browser entitlement, so WebAuthn is unavailable. It is unchanged from
-1.3.0 and is being fixed separately.]]></description>
-      <enclosure url="https://github.com/Frenzyz/gambit-releases/releases/download/v1.4.1/Gambit.dmg" length="21347465" type="application/octet-stream" sparkle:edSignature="Pdr2T8F5It6OKsqBnQCfWRj9t5/2jqTEsjwGtN2WuSc84HgDcItHYt8cnJ0HuVbMauZxEsA6tJbOwzJLSGaUAQ==" />
+1.4.2 was signed without `Search.provisionprofile` on a clean build tree, so it
+carried `com.apple.developer.applesignin` from `Search.entitlements` and omitted
+`Contents/embedded.provisionprofile`. macOS then refused to open the app
+(`amfid` Code=-413). 1.4.3 embeds the Developer ID profile again, takes
+entitlements from that profile, and the release build fails loudly if the
+profile is missing.]]></description>
+      <enclosure url="https://github.com/Frenzyz/gambit-releases/releases/download/v1.4.3/Gambit.dmg" length="21347642" type="application/octet-stream" sparkle:edSignature="y581q0z3FkCjfib3hnWN+ET37BUtVj41ELAciSu5IIlXEgIw9U3O1lvhNrFGmToD0QBcDdzb8V7MeoFgi7umBw==" />
     </item>
   </channel>
 </rss>
